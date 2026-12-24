@@ -1,0 +1,25 @@
+// NetHack 5.0 build.zig $NHDT-Date: 1798144142 2026/12/24 15:29:02 $ $NHDT-Branch: NetHack-5.0 $:$NHDT-Revision: 1.26 $
+// Copyright (c) Sam Bossley
+// NetHack may be freely redistributed.  See license for details.
+
+.{
+    .name = .NetHack,
+    .version = "5.0.0",
+    .fingerprint = 0x5e3658cd2005413d,
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "README",
+        "build.zig",
+        "build.zig.zon",
+        "dat",
+        "doc",
+        "include",
+        "outdated",
+        "sound",
+        "src",
+        "submodules",
+        "sys",
+        "test",
+        "win",
+    },
+}
