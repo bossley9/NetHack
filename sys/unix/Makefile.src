@@ -655,10 +655,7 @@ $(GAME):	pregame $(MAKEDEFS) $(LUALIB) $(WAVS) $(SYSTEM)
 	@echo "$(GAME) is up to date."
 
 Sysunix: $(HOSTOBJ) $(HOBJ) $(TARGET_HACKLIB) $(DATE_O) $(BUILDMORE) Makefile
-	@echo "Linking $(GAME)."
-	$(AT)$(TARGET_LINK) $(TARGET_LFLAGS) -o $(GAMEBIN) \
-		$(HOBJ) $(DATE_O) $(TARGET_HACKLIB) $(WINLIB) \
-		$(TARGET_LIBS) $(LUALIBS) $(AUTOLIBS)
+	@echo "Linking $(GAME) is done manually through Zig."
 	@touch Sysunix
 
 Sys3B2:	$(HOSTOBJ) $(HOBJ) $(TARGET_HACKLIB) $(DATE_O) $(BUILDMORE) Makefile

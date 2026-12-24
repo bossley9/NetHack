@@ -54,8 +54,10 @@ extern void init_linux_cons(void);
 static void wd_message(void);
 static struct passwd *get_unix_pw(void);
 
+int main_wrapper(int argc, char *argv[]);
+
 int
-main(int argc, char *argv[])
+main_wrapper(int argc, char *argv[])
 {
     char *dir = NULL;
     NHFILE *nhfp;

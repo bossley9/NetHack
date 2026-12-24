@@ -5,6 +5,12 @@
 .{
     .name = .NetHack,
     .version = "5.0.0",
+    .dependencies = .{
+        .translate_c = .{
+            .url = "git+https://codeberg.org/ziglang/translate-c#2.0.2",
+            .hash = "translate_c-2.0.2-Q_BUWvBNBwBgPKQJPblip6M7AHNK_IPNPmyv4rSIQMQc",
+        },
+    },
     .fingerprint = 0x5e3658cd2005413d,
     .minimum_zig_version = "0.17.1",
     .paths = .{

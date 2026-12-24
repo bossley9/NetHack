@@ -1,5 +1,6 @@
 /.zig-cache
 /zig-out
+/zig-pkg
 
 # CVS default ignores begin
 tags

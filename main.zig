@@ -3,9 +3,12 @@
 // NetHack may be freely redistributed.  See license for details.
 
 const std = @import("std");
+const nethack_c = @import("nethack_c");
 
-pub fn main() void {
-    std.log.debug("Hello, world!", .{});
+pub fn main(init: std.process.Init) void {
+    const argc: i32 = @intCast(init.minimal.args.vector.len);
+    const argv: [*c][*c]u8 = @ptrCast(@constCast(init.minimal.args.vector));
+    _ = nethack_c.main_wrapper(argc, argv);
 }
 
 test "does something" {
