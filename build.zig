@@ -1,12 +1,11 @@
-// NetHack 5.0 build.zig $NHDT-Date: 1798144142 2026/12/24 15:29:02 $ $NHDT-Branch: NetHack-5.0 $:$NHDT-Revision: 1.26 $
-// Copyright (c) Sam Bossley
-// NetHack may be freely redistributed.  See license for details.
+//! NetHack 5.0 build.zig $NHDT-Date: 1798144142 2026/12/24 15:29:02 $ $NHDT-Branch: NetHack-5.0 $:$NHDT-Revision: 1.26 $
+//! Copyright (c) Sam Bossley
+//! NetHack may be freely redistributed.  See license for details.
 
 const std = @import("std");
 const Translator = @import("translate_c").Translator;
 
 const Build = std.Build;
-const Io = std.Io;
 
 pub fn build(b: *Build) void {
     const target = b.standardTargetOptions(.{});
@@ -53,6 +52,23 @@ fn add_external_sources(b: *Build, opts: struct {
     const mod = opts.root_module;
     const translate_c = b.dependency("translate_c", .{});
 
+    const time_c: Translator = .init(translate_c, .{
+        .c_source_file = b.path("./src/time.h"),
+        .target = opts.target,
+        .optimize = opts.optimize,
+    });
+    const calendar = b.addObject(.{
+        .name = "calendar",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("./src/calendar.zig"),
+            .target = opts.target,
+            .optimize = opts.optimize,
+            .imports = &.{
+                .{ .name = "time_c", .module = time_c.mod },
+            },
+        }),
+    });
+
     const nethack_c: Translator = .init(translate_c, .{
         .c_source_file = b.path("./sys/unix/unixmain.h"),
         .target = opts.target,
@@ -67,7 +83,7 @@ fn add_external_sources(b: *Build, opts: struct {
     mod.addObjectFile(b.path("./src/ball.o"));
     mod.addObjectFile(b.path("./src/bones.o"));
     mod.addObjectFile(b.path("./src/botl.o"));
-    mod.addObjectFile(b.path("./src/calendar.o"));
+    mod.addObject(calendar);
     mod.addObjectFile(b.path("./src/cfgfiles.o"));
     mod.addObjectFile(b.path("./src/cmd.o"));
     mod.addObjectFile(b.path("./src/coloratt.o"));
